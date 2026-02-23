@@ -1,10 +1,19 @@
+import React, { useState } from "react";
 import type { Product } from "../types/product";
+import {FaCaretUp, FaCaretDown} from 'react-icons/fa';
 
 interface ProductCardProps {
     product: Product;
 }
 
 function ProductCard({ product }: ProductCardProps) {
+    const [showDescription, setShowDescription] = useState<boolean>(false);
+
+    const handleToggle = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setShowDescription(!showDescription);
+    }
+
     const cardStyle: React.CSSProperties = {
         border: "1px solid #ddd",
         borderRadius: "8px",    
@@ -12,6 +21,18 @@ function ProductCard({ product }: ProductCardProps) {
         width: "220px",
         display: "flex",
         flexDirection: "column",
+        gap: "8px",
+        backgroundColor: "#fff",
+    };
+
+    const toggleStyle: React.CSSProperties = {
+        border: "1px solid #000",
+        borderRadius: "8px",    
+        padding: "8px",
+        width: "210px",
+        display: "flex",
+        alignItems: 'center',
+        justifyContent: 'center',
         gap: "8px",
         backgroundColor: "#fff",
     };
@@ -64,6 +85,19 @@ function ProductCard({ product }: ProductCardProps) {
             <p style={priceStyle}>${product.price.toFixed(2)}</p>
 
             <p style={ratingStyle}>{product.rating.rate} ({product.rating.count} reviews)</p>
+
+            <button style={toggleStyle} onClick={handleToggle}>
+                {showDescription ? (
+                <span><FaCaretUp /> Hide Description</span>
+                ) : (
+                <span><FaCaretDown /> Show Description</span>
+                )}
+            </button>
+            {showDescription && (
+                <p style={{ marginTop: '8px', fontSize: '15px', color: '#555' }}>
+                {product.description}
+            </p>
+      )}
         </div>
     )
 }
